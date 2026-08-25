@@ -1,183 +1,184 @@
-# Argon Liquid-Vapor Phase Transition Analysis
+# Argon Liquid–Vapour Phase Transition Analysis
 
-A Python data science project analyzing the liquid-vapor coexistence curve of Argon using molecular simulation data and advanced statistical modeling.
-
-**Built with:** Python, NumPy, SciPy, Matplotlib, Plotly
-
-## About This Project
-
-I built this project to learn Python for scientific data analysis. It explores phase transition behavior of Argon atoms near the critical point using molecular dynamics simulation data. The analysis includes:
-
-- Density profile modeling across liquid-vapor interfaces
-- Histogram normalization and statistical analysis
-- Nonlinear curve fitting with uncertainty quantification
-- Critical point determination using scaling laws
-- Data visualization and comparison with NIST reference data
-
-## Project Motivation
-
-I wanted to learn Python for data science and scientific computing, so I challenged myself with a real-world physics problem: determining the critical point of a substance from simulation data. This required:
-
-- Processing and normalizing large datasets
-- Implementing mathematical models from equations
-- Fitting curves to noisy data with proper error handling
-- Validating results against experimental databases
-
-The project combines physics, statistics, and programming - perfect for learning how data science works in scientific contexts.
-
-## Key Features
-
-- **Data Processing**: Handles 20,133 Argon atom positions across 9 temperatures (70-150K)
-- **Statistical Modeling**: Implements hyperbolic tangent density profiles
-- **Curve Fitting**: Uses `scipy.optimize.curve_fit` with weighted least-squares
-- **Visualization**: 3D scatter plots, histograms, and coexistence curves
-- **Validation**: Comparison with NIST Chemistry WebBook experimental data
-
-## Technologies Used
-
-- **Python 3.x**
-- **NumPy** - Array operations and numerical computing
-- **Pandas** - Data manipulation and CSV handling
-- **Matplotlib** - 2D plotting and visualization
-- **Plotly** - Interactive 3D scatter plots
-- **SciPy** - Nonlinear optimization and curve fitting
-
-## Project Structure
-
-```
-argon-phase-transition/
-├── notebooks/
-│   └── argon_coexistence_analysis.ipynb    # Main analysis notebook
-├── data/
-│   ├── conf.70.dat through conf.150.dat    # Atomic position data
-│   └── NSITdata.csv                         # NIST reference data
-├── requirements.txt
-├── README.md
-└── LICENSE
-```
-
-## Installation
-
-```bash
-# Clone the repository
-git clone https://github.com/yourusername/argon-phase-transition.git
-cd argon-phase-transition
-
-# Install dependencies
-pip install -r requirements.txt
-
-# Launch Jupyter
-jupyter notebook notebooks/argon_coexistence_analysis.ipynb
-```
-
-## Results
-
-### Key Findings
-
-| Property | Value |
-|----------|-------|
-| **Critical Temperature** | 156.0 ± 0.19 K |
-| **Critical Density** | 7.9 ± 0.03 atoms/nm³ |
-| **Scaling Exponent** | β = 0.3258 (fixed) |
-
-### My Analysis Workflow
-
-1. **Data Exploration** - Visualized 20,133 Argon atoms in 3D to understand phase structure
-2. **Preprocessing** - Computed normalized density histograms (atoms/nm³)
-3. **Model Implementation** - Coded hyperbolic tangent density profile from equations
-4. **Curve Fitting** - Applied weighted nonlinear optimization with proper uncertainties
-5. **Validation** - Compared outputs against NIST reference database
-6. **Critical Point** - Extracted from simultaneous liquid-vapor branch fitting
-
-## What I Learned
-
-This project helped me develop skills in:
-
-### Python Programming
-- Working with large datasets (>1.5M data points)
-- NumPy array operations and vectorization
-- Writing custom mathematical functions
-- Object-oriented thinking for data structures
-
-### Data Science
-- Statistical analysis and uncertainty quantification
-- Nonlinear curve fitting with SciPy
-- Error propagation through covariance matrices
-- Weighted regression techniques
-
-### Visualization
-- Creating interactive 3D plots with Plotly
-- Multi-subplot layouts with Matplotlib
-- Publication-quality scientific figures
-- Choosing appropriate visualization types
-
-### Scientific Computing
-- Implementing mathematical models in code
-- Numerical optimization strategies
-- Validating results against reference data
-- Understanding physical phase transitions
-
-## Mathematical Model
-
-The density profile is modeled as:
-
-```
-ρ(z) = ρ_V + (ρ_L - ρ_V)/2 * [tanh((z-c1)/w) - tanh((z-c2)/w)]
-```
-
-Critical point scaling law:
-
-```
-ρ± = ρ_c + a|T - T_c| ± b|T - T_c|^β
-```
-
-Where β = 0.3258 is the universal scaling exponent for density.
-
-## Data Sources
-
-- **Simulation Data**: Molecular dynamics at 8.80675 × 8.80675 × 30.0 nm periodic cell
-- **Validation Data**: [NIST Chemistry WebBook](https://webbook.nist.gov/chemistry/fluid/) saturation properties
-
-## Validation
-
-Results compared against NIST experimental data show:
-- Consistent trends in liquid density decrease with temperature
-- Vapor density increase approaching critical point
-- Agreement within simulation uncertainty bounds
-
-## Ideas for Future Expansion
-
-Things I'd like to add when I have more time:
-- Interactive web dashboard with Plotly Dash
-- Automated NIST data fetching via API
-- Extend analysis to other noble gases (Neon, Krypton, Xenon)
-- Add radial distribution function calculations
-- Surface tension computation from density profiles
-
-## Citation
-
-If you use this code, please cite:
-
-```bibtex
-@misc{Abadi2025Argon,
-  author = {Mohamad Abadi},
-  title = {Argon Liquid-Vapor Phase Transition Analysis},
-  year = {2025},
-  publisher = {GitHub},
-  url = {https://github.com/yourusername/argon-phase-transition}
-}
-```
-
-## References
-
-1. NIST Chemistry WebBook - Argon Fluid Properties
-2. Statistical mechanics of phase transitions
-3. Molecular dynamics simulation techniques
-
-## License
-
-MIT License - see LICENSE file for details
+A scientific-computing project analysing the liquid–vapour coexistence behaviour of argon from molecular simulation data using density profiling, nonlinear curve fitting and critical-point estimation.
 
 ---
 
-*A data science project to learn Python, NumPy, and scientific computing*
+## Project Overview
+
+The project analyses molecular simulation configurations of argon across nine temperatures from 70 K to 150 K.
+
+Atomic position data are converted into one-dimensional density profiles across the simulation cell. Hyperbolic-tangent models are fitted to these profiles to estimate the liquid and vapour densities at each temperature.
+
+The resulting coexistence data are then fitted using a critical-scaling relationship to estimate the critical temperature and critical density of argon.
+
+Results are compared with reference data from the NIST Chemistry WebBook.
+
+---
+
+## Methodology
+
+### 1. Molecular Simulation Data
+
+The dataset contains argon configurations at:
+
+- 70 K
+- 80 K
+- 90 K
+- 100 K
+- 110 K
+- 120 K
+- 130 K
+- 140 K
+- 150 K
+
+Each configuration contains atomic-position data from a molecular simulation cell.
+
+### 2. Density Profile Construction
+
+Atomic coordinates are grouped into spatial bins to construct density profiles across the simulation cell.
+
+The profiles distinguish the higher-density liquid region from the lower-density vapour region and capture the transition across the liquid–vapour interfaces.
+
+### 3. Interface Model
+
+The density profiles are represented using a hyperbolic-tangent model:
+
+    ρ(z) = ρV + (ρL - ρV)/2 × [tanh((z-c1)/w) - tanh((z-c2)/w)]
+
+where:
+
+- `ρL` is the liquid density
+- `ρV` is the vapour density
+- `c1` and `c2` describe the interface locations
+- `w` represents the interfacial width
+
+Nonlinear fitting is performed using SciPy.
+
+### 4. Critical-Point Estimation
+
+The fitted liquid and vapour densities are used to construct the coexistence curve.
+
+The critical region is modelled using:
+
+    ρ± = ρc + a|T - Tc| ± b|T - Tc|^β
+
+with the scaling exponent fixed at:
+
+    β = 0.3258
+
+The fit is used to estimate the critical temperature and critical density.
+
+### 5. Reference Comparison
+
+The simulation-derived coexistence behaviour is compared against argon saturation-property data from the NIST Chemistry WebBook.
+
+---
+
+## Results
+
+The analysis produced the following critical-point estimates:
+
+| Property | Estimated Value |
+|---|---:|
+| Critical Temperature | 156.0 ± 0.19 K |
+| Critical Density | 7.9 ± 0.03 atoms/nm³ |
+| Scaling Exponent | β = 0.3258 |
+
+The liquid density decreases with increasing temperature while the vapour density increases, with the two branches converging as the system approaches the critical region.
+
+---
+
+## Technologies
+
+- Python
+- NumPy
+- pandas
+- SciPy
+- Matplotlib
+- Plotly
+- Jupyter Notebook
+
+---
+
+## Project Structure
+
+    argon-phase-transition/
+    ├── data/
+    │   ├── conf.70.dat
+    │   ├── conf.80.dat
+    │   ├── conf.90.dat
+    │   ├── conf.100.dat
+    │   ├── conf.110.dat
+    │   ├── conf.120.dat
+    │   ├── conf.130.dat
+    │   ├── conf.140.dat
+    │   ├── conf.150.dat
+    │   └── NSITdata.csv
+    ├── notebooks/
+    │   └── argon_coexistence_analysis.ipynb
+    ├── RESULTS.md
+    ├── requirements.txt
+    ├── LICENSE
+    └── README.md
+
+---
+
+## Running the Project
+
+Clone the repository:
+
+    git clone https://github.com/DadoCode/argon-phase-transition.git
+    cd argon-phase-transition
+
+Install the dependencies:
+
+    pip install -r requirements.txt
+
+Launch the notebook:
+
+    jupyter notebook notebooks/argon_coexistence_analysis.ipynb
+
+---
+
+## Key Skills Demonstrated
+
+- Scientific data analysis
+- Molecular simulation data processing
+- Statistical modelling
+- Nonlinear curve fitting
+- Weighted least-squares fitting
+- Uncertainty quantification
+- Critical-point estimation
+- Numerical analysis
+- Scientific visualisation
+- Model validation against reference data
+
+---
+
+## Data
+
+The repository contains molecular simulation configuration files for temperatures between 70 K and 150 K.
+
+Reference thermodynamic data are based on saturation-property information from the NIST Chemistry WebBook.
+
+---
+
+## Limitations and Future Work
+
+The critical-point estimate is derived from the available simulation temperatures and the selected scaling model.
+
+Potential extensions include:
+
+- Simulating additional temperatures closer to the critical region
+- Investigating sensitivity to histogram binning and fitting assumptions
+- Calculating radial distribution functions
+- Estimating surface tension from simulation results
+- Extending the workflow to other noble gases
+
+---
+
+## References
+
+- NIST Chemistry WebBook — Argon fluid properties
+- Molecular simulation data analysed in this repository
