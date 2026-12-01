@@ -18,6 +18,19 @@ Results are compared with reference data from the NIST Chemistry WebBook.
 
 ## Methodology
 
+### Pipeline at a glance
+
+```mermaid
+flowchart LR
+    A["Simulation configurations<br/>70 K to 150 K"] --> B["Bin atoms into<br/>density profiles"]
+    B --> C["Fit tanh interface model<br/>(SciPy, per temperature)"]
+    C --> D["Liquid and vapour<br/>densities"]
+    D --> E["Coexistence curve"]
+    E --> F["Critical-scaling fit"]
+    F --> G["Tc, critical density, beta"]
+    G --> H["Compare with reference data"]
+```
+
 ### 1. Molecular Simulation Data
 
 The dataset contains argon configurations at:
@@ -86,6 +99,22 @@ The analysis produced the following critical-point estimates:
 | Scaling Exponent | β = 0.3258 |
 
 The liquid density decreases with increasing temperature while the vapour density increases, with the two branches converging as the system approaches the critical region.
+
+---
+
+### Figures
+
+**A density profile across the simulation cell.** The liquid slab is the plateau in the middle, with vapour on either side.
+
+![Density profile](images/plot_01.png)
+
+**Fitted profiles at all nine temperatures.** Points are binned simulation data with error bars; lines are the hyperbolic-tangent fit. The fitted liquid and vapour densities are printed on each panel.
+
+![Fitted density profiles](images/plot_03.png)
+
+**Coexistence curve and critical point.** The branches are fitted with the critical-scaling relationship, and the star marks the estimated critical point (T = 156.0 K, density = 7.9 atoms/nm³).
+
+![Coexistence curve and critical point](images/plot_05.png)
 
 ---
 
